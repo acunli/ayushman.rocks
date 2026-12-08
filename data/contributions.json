@@ -1,26 +1,16 @@
 {
   "login": "acunli",
-  "generatedAt": "2026-12-06T22:52:39.910Z",
-  "total": 86,
+  "generatedAt": "2026-12-08T05:20:02.163Z",
+  "total": 77,
   "restricted": 17,
   "breakdown": {
-    "commits": 66,
-    "pullRequests": 2,
+    "commits": 59,
+    "pullRequests": 0,
     "reviews": 0,
     "issues": 0,
     "repositories": 1
   },
   "days": [
-    {
-      "date": "2026-11-07",
-      "count": 7,
-      "level": 3
-    },
-    {
-      "date": "2026-11-08",
-      "count": 4,
-      "level": 2
-    },
     {
       "date": "2026-11-09",
       "count": 2,
@@ -160,6 +150,16 @@
       "date": "2026-12-06",
       "count": 1,
       "level": 1
+    },
+    {
+      "date": "2026-12-07",
+      "count": 2,
+      "level": 1
+    },
+    {
+      "date": "2026-12-08",
+      "count": 0,
+      "level": 0
     }
   ]
 }
