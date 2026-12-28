@@ -6,494 +6,459 @@
 <title>Ayushman Chaudhuri</title>
 <meta name="description" content="Ayushman Chaudhuri — first-year Business AI Systems student at NUS, building towards a career in AI/ML engineering.">
 <link rel="canonical" href="https://ayushman.rocks/">
-<meta name="theme-color" content="#FAFAF8">
+<meta name="theme-color" content="#FFFFFF">
 
 <meta property="og:title" content="Ayushman Chaudhuri">
-<meta property="og:description" content="First-year Business AI Systems student at NUS, building towards a career in AI/ML engineering.">
+<meta property="og:description" content="Eight letters. Every one is a drum.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ayushman.rocks/">
-<meta property="og:image" content="https://ayushman.rocks/assets/img/ayushman-md.jpg">
+<meta property="og:image" content="https://ayushman.rocks/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 
 <script>
   (function () {
-    // Old deep links (ayushman.rocks/#whatsthisposition, #about, …) belong to the fun version, which now lives at /fun/.
+    var root = document.documentElement;
+    // Old deep links (ayushman.rocks/#whatsthisposition, #work, …) belong to the F1 version at /fun/.
     var h = location.hash.slice(1);
-    if (/^(home|about|work|beyond|contact|pitwall|whatsthisposition|wattlah|clipcontext|nes-finance|chakr|ml-project)$/.test(h)) {
-      location.replace('fun/#' + h);
-    }
-    // Saved light/dark choice, applied before first paint so the page doesn't flash.
-    try {
-      var t = localStorage.getItem('theme');
-      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-    } catch (e) {}
+    if (/^(work|beyond|contact|pitwall|whatsthisposition|wattlah|clipcontext|nes-finance|chakr|ml-project)$/.test(h)) location.replace('fun/#' + h);
+    root.classList.add('js');
+    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t); } catch (e) {}
   })();
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <style>
-  :root {
-    --bg: #FAFAF8;
-    --text: #18181B;
-    --body: #3F3F46;
-    --dim: #71717A;
-    --hair: #E6E4DF;
-    --chip: #F1EFEB;
-    --link-line: #FF8000;
-    --tint: rgba(255, 128, 0, .13);
-    --tint-ink: #8A4200;
-    --light-on: #E5251B;
-    --go: #C25E00;
-    color-scheme: light;
-    interpolate-size: allow-keywords;
+  @font-face {
+    font-family: "Special Gothic"; src: url("assets/fonts/special-gothic.woff2") format("woff2");
+    font-weight: 400 700; font-stretch: 75% 100%; font-display: swap;
   }
-  :root[data-theme="dark"] {
-    --bg: #0C0C0E;
-    --text: #EDEBE4;
-    --body: #C4C2BC;
-    --dim: #8C8A85;
-    --hair: #242428;
-    --chip: #16161A;
-    --tint: rgba(255, 128, 0, .16);
-    --tint-ink: #FFB26B;
-    --light-on: #FF3B30;
-    --go: #FF8000;
-    color-scheme: dark;
-  }
+  :root { --bg: #FFF; --ink: #000; --dim: #6B6B6B; --hair: rgba(0,0,0,.14); --hot: #FF8000; --blue: #034694; --pad: 24px; color-scheme: light; }
+  :root[data-theme="dark"] { --bg: #000; --ink: #F4F4F4; --dim: #9A9A9A; --hair: rgba(255,255,255,.2); --blue: #4C86E8; color-scheme: dark; }
+  :root[data-playing] { --bg: #FF8000; --ink: #000; --dim: #3D1F00; --hair: rgba(0,0,0,.25); --hot: #000; color-scheme: light; }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; background: var(--bg); transition: background-color .12s; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--body);
-    font: 400 15px/1.7 "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    -webkit-font-smoothing: antialiased;
-    transition: background-color .25s, color .25s;
+    margin: 0; color: var(--ink);
+    font: 400 clamp(16px, .95vw, 24px)/1.45 "Special Gothic", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
   }
+  h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; font: inherit; }
+  ul { list-style: none; }
   a { color: inherit; }
-  ul { list-style: none; margin: 0; padding: 0; }
-  p { margin: 0; }
-  .mono { font-family: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
-  .wrap { max-width: 640px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-left)); }
+  img, video { display: block; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
+  ::selection { background: var(--hot); color: var(--bg); }
 
-  /* ---------- header ---------- */
-  .top { border-bottom: 1px solid var(--hair); }
-  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-  .top__name { font-size: 17px; font-weight: 500; color: var(--text); letter-spacing: -.01em; text-decoration: none; }
-  .theme {
-    width: 34px; height: 34px; border-radius: 50%;
-    display: grid; place-items: center;
-    border: 1px solid var(--hair); background: var(--chip); color: var(--text);
-    cursor: pointer; padding: 0;
-    transition: transform .2s;
+  /* ---------- top line ---------- */
+  .top { display: flex; align-items: center; gap: 8px 28px; padding: 0 var(--pad); min-height: 64px; }
+  .top h1 { font-weight: 600; font-size: 1.06em; letter-spacing: -.01em; }
+  .top h1 a { text-decoration: none; }
+  .top__who { display: flex; align-items: baseline; gap: 28px; white-space: nowrap; }
+  .top__who p { color: var(--dim); }
+  .top__links { display: flex; gap: 22px; margin-left: auto; white-space: nowrap; }
+  .top__links a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .25s; }
+  .top__links a:hover { background-size: 100% 1.5px; }
+  .top__ctl { display: flex; align-items: center; gap: 6px; }
+  .icon { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
+  .icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .icon[aria-pressed="false"] .on, .icon[aria-pressed="true"] .off { display: none; }
+  .play {
+    display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 18px 0 15px; border-radius: 20px;
+    background: var(--ink); color: var(--bg); font-weight: 600; transition: transform .15s;
   }
-  .theme:hover { transform: rotate(-20deg); }
-  .top__right { display: flex; align-items: center; gap: 14px; }
-  .top__fun { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); text-decoration: none; transition: color .2s; }
-  .top__fun:hover { color: var(--go); }
-  .theme svg { width: 16px; height: 16px; }
+  .play:active { transform: scale(.94); }
+  .play i { width: 12px; height: 13px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 100% 50%, 0 100%); transition: clip-path .2s; }
+  .play[aria-pressed="true"] i { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  .play span { min-width: 2.1em; text-align: left; }
 
-  /* ---------- intro ---------- */
-  main.wrap { padding-top: 44px; padding-bottom: 64px; }
-  .kicker { font-size: 12.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--dim); margin-bottom: 18px; }
-  .lead { display: flex; align-items: center; gap: 20px; font-size: 21px; line-height: 1.5; color: var(--text); letter-spacing: -.012em; }
-  .lead p { text-wrap: balance; }
-  .lead__mama { width: 190px; height: auto; flex: none; }
-  .say a, .entry a, .skills a {
-    color: var(--text);
-    text-decoration: underline;
-    text-decoration-color: var(--link-line);
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 3px;
+  /* ---------- stage: one screen, one word ---------- */
+  .js, .js body { height: 100%; overflow: hidden; }
+  .js body { height: var(--vh, 100dvh); display: flex; flex-direction: column; overscroll-behavior: none; }
+  .js .stage { position: relative; flex: 1; min-height: 0; margin: 0 var(--pad) 6px; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .key { display: none; }
+  .js .key { position: absolute; left: 0; top: 0; display: block; text-decoration: none; outline-offset: -3px; }
+  .key span {
+    position: absolute; left: 0; bottom: 0; height: 34px; display: flex; align-items: center; white-space: nowrap;
+    font-weight: 500; transition: opacity .2s;
   }
-  .say a:hover, .entry a:hover, .skills a:hover { text-decoration-thickness: 3px; }
-  /* ---------- sections: one sentence in my voice; its list drops down on hover (tap on touch) ---------- */
-  .secs { margin-top: 34px; }
-  .sec + .sec { margin-top: 10px; }
-  .say {
-    display: block; width: 100%; padding: 5px 0; margin: 0;
-    background: none; border: 0; text-align: left; cursor: pointer;
-    font: inherit; font-size: 16px; line-height: 1.6; color: var(--text);
-    transition: color .25s;
-  }
-  .say:focus-visible { outline: 2px solid var(--link-line); outline-offset: 3px; border-radius: 4px; }
-  .say--static { cursor: default; }
-  .say__chev {
-    display: inline-block; width: 7px; height: 7px; margin-left: 10px; vertical-align: 3px;
-    border-right: 1.5px solid var(--dim); border-bottom: 1.5px solid var(--dim);
-    transform: rotate(45deg);
-    transition: transform .3s, border-color .3s;
-  }
-  .fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .36s cubic-bezier(.2, .7, .2, 1); }
-  .fold__in { overflow: hidden; min-height: 0; }
-  .list {
-    margin: 10px 0 14px; padding-left: 18px;
-    border-left: 1.5px solid var(--hair);
-    transition: border-color .3s;
-  }
-  /* .is-hover = mouse (set by the script below), .is-open = tapped/clicked, focus = keyboard */
-  .sec.is-open .fold, .sec.is-hover .fold, .sec:has(:focus-visible) .fold { grid-template-rows: 1fr; }
-  .sec.is-open .say__chev, .sec.is-hover .say__chev, .sec:has(:focus-visible) .say__chev { transform: translateY(3px) rotate(-135deg); border-color: var(--go); }
-  .sec.is-open .list, .sec.is-hover .list { border-left-color: var(--link-line); }
+  .key span::after { content: ""; position: absolute; left: 0; right: 0; bottom: 5px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform .25s; }
+  @media (hover: hover) { .key:hover span::after { transform: none; } }
+  [data-open] .key.is-open { pointer-events: none; }
+  [data-open] .key.is-open span::after { transform: none; }
+  [data-open] .key:not(.is-open) span { opacity: 0; }
   @media (hover: hover) {
-    .secs:hover .sec:not(.is-hover):not(.is-open):not(#say-hi) .say { color: var(--dim); }
+    [data-open] .key:not(.is-open):hover span, [data-open] .key:focus-visible span { opacity: 1; }
+    [data-open] .key:not(.is-open):has(~ .is-open) span { left: auto; right: 0; }
+    [data-open] .key:not(.is-open):first-of-type span { left: 0; right: auto; }
+    [data-open] .key:not(.is-open):last-of-type span { left: auto; right: 0; }
+    [data-open] .keys:has(.key:not(.is-open):hover) .is-open span { opacity: 0; }
   }
-  #say-hi .list { margin-bottom: 0; }
+  .keys { display: contents; }
+  [data-naming] .keys { display: none; }
 
-  /* entries */
-  .entry + .entry { margin-top: 18px; }
-  .entry__head { display: flex; align-items: baseline; gap: 16px; }
-  .entry__what { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
-  .entry__title { color: var(--text); font-weight: 500; }
-  .entry__org {
-    background: var(--tint); color: var(--tint-ink);
-    font-size: 13px; padding: 1px 7px; border-radius: 5px; line-height: 1.6;
-  }
-  .entry__when { flex: none; font-size: 12px; color: var(--dim); white-space: nowrap; }
-  .entry__note { margin-top: 3px; font-size: 14.5px; }
-  .entry__stack { margin-top: 5px; font-size: 12px; color: var(--dim); }
-  .entry__links { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13.5px; }
-  .entry a[target="_blank"]::after, .skills a[target="_blank"]::after { content: " ↗"; font-size: .85em; }
+  .shut { position: absolute; left: 0; top: 0; height: 34px; display: none; align-items: center; gap: 8px; font-weight: 500; }
+  .shut svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 2; }
+  [data-open] .shut { display: flex; }
 
-  .skills { display: grid; grid-template-columns: 9.5em 1fr; gap: 10px 16px; margin: 0; }
-  .skills dt { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--dim); padding-top: 2px; }
-  .skills dd { margin: 0; font-size: 14.5px; }
+  /* ---------- the visitor's name ---------- */
+  .yours, .caret { display: none; }
+  [data-naming] .yours { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; display: flex; align-items: center; gap: 24px; }
+  .yours button { height: 34px; font-weight: 500; white-space: nowrap; }
+  .yours .back { margin-left: auto; }
+  .yours.is-empty #share { display: none; }
+  .yours input { position: absolute; left: 0; top: 0; width: 90px; height: 34px; opacity: 0; font-size: 16px; pointer-events: none; }
+  [data-naming] .caret { position: absolute; left: 0; top: 0; width: 5px; display: block; background: var(--hot); animation: blink 1.06s steps(1) infinite; transition: transform .25s cubic-bezier(.2,.9,.3,1); }
+  @keyframes blink { 50% { opacity: 0; } }
 
+  /* ---------- rooms: what sits inside each open letter ---------- */
+  .js .room { position: absolute; visibility: hidden; pointer-events: none; outline: none; }
+  .js .room.is-live { visibility: visible; }
+  .js .cell { position: absolute; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; touch-action: pan-y; pointer-events: auto; user-select: text; -webkit-user-select: text; container-type: size; }
+  .js .cell::-webkit-scrollbar { display: none; }
+  .room[inert] { pointer-events: none; }
+  .js .in { height: 100%; padding: clamp(14px, 2.6cqw, 34px) clamp(14px, 2.8cqw, 38px); display: flex; flex-direction: column; gap: clamp(14px, 4cqh, 34px); }
+  .cell a { text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: .16em; }
+  .cell a:hover { text-decoration-thickness: 4px; }
 
-  /* ---------- contact links ---------- */
-  .links { display: flex; flex-wrap: wrap; gap: 8px; }
-  .links a {
-    display: inline-flex; align-items: center; gap: 7px;
-    padding: 7px 13px; border-radius: 999px;
-    border: 1px solid var(--hair); background: var(--chip);
-    color: var(--text); text-decoration: none; font-size: 13.5px;
-    transition: border-color .2s, transform .2s;
-  }
-  .links a:hover { border-color: var(--link-line); transform: translateY(-1px); }
-  .links svg { width: 14px; height: 14px; flex: none; }
+  /* Two sizes of text: one for a whole sentence, one for what a line opens to. */
+  .big { font-weight: 500; font-stretch: 86%; font-size: clamp(19px, min(6.2cqw, 30cqh), 150px); line-height: 1; letter-spacing: -.03em; text-wrap: balance; margin: auto 0; }
+  .body { font-size: clamp(18px, min(3.1cqw, 5.4cqh), 54px); line-height: 1.18; letter-spacing: -.018em; text-wrap: pretty; }
+  .body p { max-width: 30em; }
+  .body p + p, .body .play { margin-top: .55em; }
+  .body .play { font-size: 16px; letter-spacing: 0; }
 
-  /* ---------- the way to the fun version ---------- */
-  .fun {
-    margin-top: 40px;
-    display: flex; align-items: center; gap: 16px;
-    padding: 16px 18px; border-radius: 14px;
-    border: 1px dashed var(--hair);
-    color: var(--text); text-decoration: none;
-    transition: border-color .3s, background-color .3s;
-  }
-  .fun:hover, .fun:focus-visible { border-style: solid; border-color: var(--text); outline: none; }
-  .lights { display: flex; gap: 5px; flex: none; }
-  .lights i { width: 9px; height: 9px; border-radius: 50%; background: var(--hair); }
-  .fun:hover .lights i, .fun:focus-visible .lights i {
-    animation: light-on var(--t) var(--d) linear forwards;
-  }
-  @keyframes light-on {
-    0%, 99.9% { background: var(--light-on); box-shadow: 0 0 8px var(--light-on); }
-    100% { background: var(--hair); box-shadow: none; }
-  }
-  .fun__text { display: flex; flex-direction: column; line-height: 1.35; }
-  .fun__text b { font-weight: 500; font-size: 15px; }
-  .fun__text small { font-size: 12px; color: var(--dim); margin-top: 3px; }
-  .fun__go {
-    margin-left: auto; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim);
-    white-space: nowrap; transition: color .2s, transform .3s;
-  }
-  /* "lights out and away we go" — fires after the five lights have gone out */
-  .fun:hover .fun__go, .fun:focus-visible .fun__go { color: var(--go); transform: translateX(4px); transition-delay: 1.15s; }
+  /* Headings set in the stretching letters (js/home.js, wordOf). */
+  .js :is(.lines, .cols, .wall) { position: relative; flex: 1; min-height: 0; min-width: 0; }
+  .js .lines { min-height: 365px; }   /* short screens scroll inside the letter */
+  .js .cols { min-height: 190px; }
+  .word .say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .word svg { display: block; overflow: hidden; pointer-events: none; }
+  .word path { fill: none; stroke: currentColor; }
+  .js :is(.lines, .wall) > * { position: absolute; left: 0; right: 0; top: 0; overflow: hidden; }
+  .js .wall > :has(> .word) { display: flex; justify-content: space-between; }
+  .line :is(h2, h3) { cursor: pointer; }
+  .line .word, .wall .word { transition: color .7s .06s; }
+  .is-hit .word { color: var(--hot); transition: none; }
+  .js .line .body { position: absolute; left: 0; right: 0; opacity: 0; transition: opacity .12s; }
+  .js .line.is-on .body { opacity: 1; transition: opacity .3s .16s; }
+  .line--blue.is-on .word { color: var(--blue); }
+  .line--papaya.is-on .word { color: var(--hot); }
 
-  footer { padding: 0 0 40px; font-size: 12px; color: var(--dim); }
-  .foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--hair); padding-top: 18px; }
+  /* Made: the thing itself, with a sentence beside it. */
+  .work { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 2.6cqw, 40px); font-size: clamp(16px, min(2.55cqw, 4.3cqh), 48px); }
+  .js .work { height: 0; }
+  .shot { display: block; height: 100%; min-height: 0; aspect-ratio: 16 / 10; max-width: 62cqw; overflow: hidden; background: #111; }
+  .shot > * { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+  @media (hover: hover) { .shot:hover > * { transform: scale(1.04); } }
+  .go { display: flex; flex-wrap: wrap; gap: .1em .9em; }
 
-  @media (max-width: 520px) {
-    main.wrap { padding-top: 30px; }
-    .kicker { font-size: 11px; letter-spacing: .06em; }
-    .lead { font-size: 19px; gap: 16px; }
-    .lead__mama { width: 128px; }
-    .list { padding-left: 14px; }
-    .top__right { gap: 12px; }
-    .top__fun { font-size: 11px; }
-    .entry__head { flex-direction: column; gap: 2px; }
-    .skills { grid-template-columns: 1fr; gap: 2px; }
-    .skills dd + dt { margin-top: 10px; }
-    .fun { gap: 12px; padding: 14px; }
-    .fun__go { display: none; }
+  /* Awards: numerals side by side, the open one explained underneath. */
+  .js .cols h2 { position: absolute; left: 0; top: 0; overflow: hidden; }
+  .js .cols .line { position: static; }
+  .cols .body { font-size: clamp(20px, min(4cqw, 8cqh), 76px); line-height: 1.06; font-weight: 500; font-stretch: 88%; letter-spacing: -.026em; }
+  .cols .body p { max-width: none; text-wrap: balance; }
+
+  /* About */
+  .js .meet { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(18px, 3cqw, 44px); }
+  .js .meet img { height: 100%; width: auto; max-height: calc(100cqh - 2 * clamp(14px, 2.6cqw, 34px)); max-width: 47cqw; object-fit: contain; object-position: 100% 0; }
+
+  /* ---------- phones ---------- */
+  .room--stack { pointer-events: auto !important; container-type: size; display: flex; flex-direction: column; padding: 15px 13px; gap: 16px; overflow: hidden; }
+  .room--stack[inert] { pointer-events: none !important; }
+  .js .room--stack .cell { position: static; overflow: visible; container-type: normal; flex: none; }
+  .js .room--stack .cell:has(.lines, .cols, .wall) { flex: 1; min-height: 0; }
+  .js .room--stack .in { padding: 0; gap: 16px; }
+  .room--stack .big { font-size: clamp(24px, min(9.4cqw, 6.4cqh), 64px); }
+  .room--stack .body { font-size: clamp(17px, min(5.6cqw, 3.7cqh), 34px); }
+  .room--stack .cols .body { font-size: clamp(20px, min(7cqw, 4.6cqh), 44px); }
+  .room--stack .work { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 12px; font-size: clamp(15.5px, min(4.7cqw, 3cqh), 30px); }
+  .room--stack .shot { width: 100%; max-width: none; aspect-ratio: auto; }
+  .js .room--stack .meet { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 16px; }
+  .js .room--stack .meet img { width: 100%; height: auto; max-width: none; max-height: 44cqh; }
+  .js .room--stack#skills .cell:first-child { flex: .62; }
+
+  @media (max-width: 1080px) { .top__who p span { display: none; } }
+  @media (max-width: 920px) { .top__who { display: block; line-height: 1.2; } .top__who p { font-size: 13.5px; } }
+  @media (max-width: 760px) {
+    :root { --pad: 12px; }
+    .top { min-height: 58px; padding-right: 4px; }
+    .top__links { display: none; }
+    .top__ctl { margin-left: auto; gap: 0; }
+    .play { height: 36px; padding: 0 14px 0 12px; margin-right: 4px; }
+    .key span { font-size: 13.5px; }
+    .foot { display: flex; justify-content: space-between; padding: 6px var(--pad) max(12px, env(safe-area-inset-bottom)); }
+    .foot a { text-decoration: none; padding: 6px 0; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-  }
+  @media (min-width: 761px) { .foot { display: none; } }
+
+  /* ---------- without scripts: a plain page ---------- */
+  html:not(.js) .top__ctl, html:not(.js) .shut, html:not(.js) #ink, html:not(.js) .play, html:not(.js) #your-name { display: none; }
+  html:not(.js) .stage { max-width: 720px; padding: 0 var(--pad) 60px; }
+  html:not(.js) .in { padding: 26px 0 0; min-height: 0; }
+  html:not(.js) .in { gap: 0; }
+  html:not(.js) :is(h2, h3) { font-weight: 600; font-size: 30px; line-height: 1.1; letter-spacing: -.02em; margin-top: 22px; }
+  html:not(.js) .big { font-size: 34px; margin: 0; }
+  html:not(.js) .body { font-size: 18px; margin-top: 6px; }
+  html:not(.js) .work { display: block; }
+  html:not(.js) .shot { height: auto; max-width: none; margin-bottom: 12px; }
+  html:not(.js) .meet img { max-width: 100%; height: auto; margin-top: 22px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 
 <header class="top">
-  <div class="wrap">
-    <a class="top__name" href="./">Ayushman Chaudhuri</a>
-    <div class="top__right">
-      <button class="theme" id="theme" type="button" aria-label="Switch between light and dark mode">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
-      </button>
-      <a class="top__fun mono" href="fun/">Fun mode →</a>
-    </div>
+  <div class="top__who">
+    <h1><a id="top" href="./">Ayushman Chaudhuri</a></h1>
+    <p>AI/ML engineering<span>, Business AI Systems at NUS</span></p>
+  </div>
+  <nav class="top__links" aria-label="Contact">
+    <a href="mailto:ayushman.chaudhuri@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/ayushman-chaudhuri" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/acunli" target="_blank" rel="noopener">GitHub</a>
+    <a href="fun/">Fun mode</a>
+  </nav>
+  <div class="top__ctl">
+    <button class="play" type="button" data-play aria-pressed="false"><i aria-hidden="true"></i><span>Play</span></button>
+    <button class="icon" id="sound" type="button" aria-pressed="true" aria-label="Sound" title="Sound off">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.5z"/><g class="on"><path d="M15.500 9.200a4 4 0 0 1 0 5.600"/><path d="M18.200 6.500a7.800 7.800 0 0 1 0 11"/></g><g class="off"><path d="m16 9.500 5 5m0-5-5 5"/></g></svg>
+    </button>
+    <button class="icon" id="theme" type="button" aria-label="Light or dark" title="Light or dark">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+    </button>
   </div>
 </header>
 
-<main class="wrap">
-  <p class="kicker mono">AI/ML Engineering · Business AI Systems @ NUS</p>
-  <div class="lead">
-    <p>My mom said I'm the “tech guy”.</p>
-    <img class="lead__mama" src="assets/img/mama.webp" width="606" height="455" alt="Poster that says “Always listen to your mama”">
-  </div>
+<main class="stage" id="stage">
+  <canvas id="ink" aria-hidden="true"></canvas>
 
-  <div class="secs">
-  <section class="sec" id="projects">
-    <button class="say" type="button" aria-expanded="false">I'm studying Computing at NUS, Singapore. I love solving problems… like a lot:<i class="say__chev" aria-hidden="true"></i></button>
-    <div class="fold"><div class="fold__in">
-      <ul class="list">
-        <li class="entry">
-          <div class="entry__head"><span class="entry__what"><span class="entry__title">what’sthisposition</span><span class="entry__org">Solo build · Live</span></span><span class="entry__when mono">2026</span></div>
-          <p class="entry__note">Free, open-source chess game review. Stockfish 19 runs in the browser, labels every move from Brilliant to Blunder, and explains why in plain words.</p>
-          <p class="entry__stack mono">Next.js · TypeScript · Stockfish WASM · Computer vision</p>
-          <p class="entry__links"><a href="https://www.whatsthisposition.com" target="_blank" rel="noopener">whatsthisposition.com</a><a href="https://github.com/acunli/whatsthisposition" target="_blank" rel="noopener">GitHub</a></p>
-        </li>
-        <li class="entry">
-          <div class="entry__head"><span class="entry__what"><span class="entry__title">ClipContext</span><span class="entry__org">Team Lead &amp; Lead Developer</span></span><span class="entry__when mono">Jul – Aug 2026</span></div>
-          <p class="entry__note">Multimodal video understanding that generates trend-aware titles, descriptions and hashtags, ranked by an AI discriminator. Built for the lablab.ai AMD Developer Hackathon ACT II.</p>
-          <p class="entry__stack mono">PyTorch · vLLM · ROCm · FastAPI · Next.js · Firebase</p>
-          <p class="entry__links"><a href="https://clip-context.vercel.app" target="_blank" rel="noopener">clip-context.vercel.app</a><a href="https://github.com/acunli/ClipContext" target="_blank" rel="noopener">GitHub</a></p>
-        </li>
-        <li class="entry">
-          <div class="entry__head"><span class="entry__what"><span class="entry__title">NES Finance Tool</span><span class="entry__org">Private</span></span><span class="entry__when mono">Current</span></div>
-          <p class="entry__note">Finance governance for the NUS Entrepreneurship Society: procurement requests routed through tiered approvals, with an append-only audit trail.</p>
-          <p class="entry__stack mono">Next.js · TypeScript · Postgres · Drizzle · Supabase</p>
-        </li>
-        <li class="entry">
-          <div class="entry__head"><span class="entry__what"><span class="entry__title">WattLah!</span><span class="entry__org">Team build</span></span><span class="entry__when mono">LifeHack 2026</span></div>
-          <p class="entry__note">Gamified home energy audits: walk a pixel-art apartment, scan appliance meters and build a savings plan.</p>
-          <p class="entry__stack mono">Next.js · React · TypeScript · Phaser 3 · Tailwind</p>
-          <p class="entry__links"><a href="https://github.com/acunli/LifeHack2026" target="_blank" rel="noopener">GitHub</a></p>
-        </li>
-      </ul>
+  <nav class="keys" aria-label="Sections">
+    <a class="key" href="#about"><span>About</span></a>
+    <a class="key" href="#your-name"><span>Your name</span></a>
+    <a class="key" href="#university"><span>University</span></a>
+    <a class="key" href="#skills"><span>Skills</span></a>
+    <a class="key" href="#high-school"><span>High school</span></a>
+    <a class="key" href="#made"><span>Made</span></a>
+    <a class="key" href="#awards"><span>Awards</span></a>
+    <a class="key" href="#not-work"><span>Not work</span></a>
+  </nav>
+
+  <section class="room" id="about" tabindex="-1" aria-label="About">
+    <div class="cell"><div class="in">
+      <div class="meet">
+        <div class="wall">
+          <h2>My mom said</h2>
+          <h2>I'm the</h2>
+          <h2>“tech guy”</h2>
+        </div>
+        <img src="assets/img/mama.webp" width="606" height="455" alt="Poster that says “Always listen to your mama”">
+      </div>
+    </div></div>
+    <div class="cell"><div class="in">
+      <p class="big">I'm studying Computing at NUS, Singapore. I love solving problems… like a lot.</p>
     </div></div>
   </section>
 
-  <section class="sec" id="society">
-    <button class="say" type="button" aria-expanded="false">Got into this super cool society with super cool people (does that mean I'm cool?! 😛):<i class="say__chev" aria-hidden="true"></i></button>
-    <div class="fold"><div class="fold__in">
-      <ul class="list">
-        <li class="entry">
-          <div class="entry__head"><span class="entry__what"><span class="entry__title">Technical Executive</span><span class="entry__org">NUS Entrepreneurship Society</span></span><span class="entry__when mono">Current</span></div>
-          <p class="entry__note">Building the society's finance tool. The net assets it manages will soon exceed SGD 30,000.</p>
-        </li>
-      </ul>
-    </div></div>
-  </section>
-
-  <section class="sec" id="flag">
-    <button class="say" type="button" aria-expanded="false">I also round up Computing students to rattle donation tins for a good cause:<i class="say__chev" aria-hidden="true"></i></button>
-    <div class="fold"><div class="fold__in">
-      <ul class="list">
-        <li class="entry">
-          <div class="entry__head"><span class="entry__what"><span class="entry__title">Director of Flag</span><span class="entry__org">NUS Students' Computing Club</span></span><span class="entry__when mono">29th MC</span></div>
-          <p class="entry__note">NUSSU Flag Day, NUS's annual street drive raising funds for Community Chest charities.</p>
-        </li>
-      </ul>
-    </div></div>
-  </section>
-
-  <section class="sec" id="school">
-    <button class="say" type="button" aria-expanded="false">Before Singapore, I was in Gurgaon, India.<i class="say__chev" aria-hidden="true"></i></button>
-    <div class="fold"><div class="fold__in">
-      <ul class="list">
-        <li class="entry">
-          <div class="entry__head"><span class="entry__what"><span class="entry__title">Head Boy</span><span class="entry__org">Delhi Public School Gurgaon</span></span><span class="entry__when mono">2025 – 2026</span></div>
-          <p class="entry__note">Represented 5,000+ students and coordinated 120 council members across 4 events.</p>
-        </li>
-        <li class="entry">
-          <div class="entry__head"><span class="entry__what"><span class="entry__title">Head of Financing &amp; Technical Operations</span><span class="entry__org">Chakr – Wheels of Hope</span></span><span class="entry__when mono">Mar 2025 – Feb 2026</span></div>
-          <p class="entry__note">Refurbished bicycles for underprivileged students. 260+ bicycles distributed, SGD 3,300+ raised, and tGELF Youth Leader 2024–25 out of 100+ projects.</p>
-        </li>
-        <li class="entry">
-          <div class="entry__head"><span class="entry__what"><span class="entry__title">Head, Competitive Programming Team</span><span class="entry__org">NODE, DPS Gurgaon</span></span></div>
-          <p class="entry__note">Led the team at 5 national competitions and ran programming huddles for 50+ participants.</p>
-        </li>
-      </ul>
-    </div></div>
-  </section>
-
-  <section class="sec" id="awards">
-    <button class="say" type="button" aria-expanded="false">Turns out solving problems sometimes comes with a ranking:<i class="say__chev" aria-hidden="true"></i></button>
-    <div class="fold"><div class="fold__in">
-      <ul class="list">
-        <li class="entry">
-          <div class="entry__head"><span class="entry__what"><span class="entry__title">World Rank #8 developer of 20,000</span><span class="entry__org">lablab.ai AMD ACT II Hackathon</span></span><span class="entry__when mono">2026</span></div>
-          <p class="entry__note">Project ranked #3 (Community Choice) across 1,000+ submissions.</p>
-        </li>
-        <li class="entry">
-          <div class="entry__head"><span class="entry__what"><span class="entry__title">All India Rank 1</span><span class="entry__org">ACER Reasoning Olympiad</span></span><span class="entry__when mono">2024 – 25</span></div>
-        </li>
-        <li class="entry">
-          <div class="entry__head"><span class="entry__what"><span class="entry__title">Rank 1</span><span class="entry__org">Appathon</span></span><span class="entry__when mono">2025</span></div>
-        </li>
-        <li class="entry">
-          <div class="entry__head"><span class="entry__what"><span class="entry__title">All India Rank 3 of 10,000</span><span class="entry__org">Young Money Masters</span></span><span class="entry__when mono">2025</span></div>
-        </li>
-        <li class="entry">
-          <div class="entry__head"><span class="entry__what"><span class="entry__title">Country topper, 100/100</span><span class="entry__org">CBSE Mathematics</span></span></div>
-        </li>
-        <li class="entry">
-          <div class="entry__head"><span class="entry__what"><span class="entry__title">Director's Gold Medal for Academic Excellence</span><span class="entry__org">DPS Gurgaon</span></span><span class="entry__when mono">7 years running</span></div>
-        </li>
-        <li class="entry">
-          <div class="entry__head"><span class="entry__what"><span class="entry__title">Special Jury's Award for Exemplary Service</span><span class="entry__org">DPS Gurgaon</span></span><span class="entry__when mono">2025</span></div>
-        </li>
-      </ul>
-    </div></div>
-  </section>
-
-  <section class="sec" id="education">
-    <button class="say" type="button" aria-expanded="false">The official paperwork:<i class="say__chev" aria-hidden="true"></i></button>
-    <div class="fold"><div class="fold__in">
-      <ul class="list">
-        <li class="entry">
-          <div class="entry__head"><span class="entry__what"><span class="entry__title">Bachelor of Computing in Business AI Systems</span><span class="entry__org">NUS School of Computing</span></span><span class="entry__when mono">2026 – 2030</span></div>
-          <p class="entry__note">Year 1.</p>
-        </li>
-        <li class="entry">
-          <div class="entry__head"><span class="entry__what"><span class="entry__title">Grade XII · 97%</span><span class="entry__org">Delhi Public School Gurgaon</span></span><span class="entry__when mono">2016 – 2026</span></div>
-        </li>
-      </ul>
-    </div></div>
-  </section>
-
-  <section class="sec" id="skills">
-    <button class="say" type="button" aria-expanded="false">And for the recruiters skimming for keywords (hi 👋):<i class="say__chev" aria-hidden="true"></i></button>
-    <div class="fold"><div class="fold__in">
-      <div class="list">
-        <dl class="skills">
-          <dt class="mono">AI / ML</dt><dd>PyTorch, vLLM, ROCm, Fireworks AI, LLM pipelines</dd>
-          <dt class="mono">Languages</dt><dd>Python, TypeScript, C++, SQL</dd>
-          <dt class="mono">Web &amp; backend</dt><dd>Next.js, React, FastAPI</dd>
-          <dt class="mono">Cloud &amp; data</dt><dd>Docker, Vercel, Railway, Firebase, Supabase, Postgres, Git</dd>
-        </dl>
+  <section class="room" id="university" tabindex="-1" aria-label="University">
+    <div class="cell"><div class="in">
+      <div class="lines">
+        <div class="line">
+          <h2>Super cool society</h2>
+          <div class="body">
+            <p>Got into this super cool society with super cool people (does that mean I'm cool?! 😛)</p>
+            <p>I'm a Tech Executive at the NUS Entrepreneurship Society, building the tool that replaces its spreadsheet claims. The net assets it manages will soon exceed SGD 30,000.</p>
+          </div>
+        </div>
+        <div class="line">
+          <h2>Business AI</h2>
+          <div class="body"><p>That's the degree: Bachelor of Computing in Business AI Systems, NUS, 2026 to 2030. First year.</p></div>
+        </div>
+        <div class="line">
+          <h2>Donation tins</h2>
+          <div class="body"><p>I round up Computing students to rattle them for a good cause. Director of Flag, NUS Students' Computing Club.</p></div>
+        </div>
       </div>
     </div></div>
   </section>
 
-  <section class="sec" id="outside">
-    <button class="say" type="button" aria-expanded="false">I actually play the drums, in case you want some workplace music :)<i class="say__chev" aria-hidden="true"></i></button>
-    <div class="fold"><div class="fold__in">
-      <div class="list">
-        <dl class="skills">
-          <dt class="mono">Chess</dt><dd>1500 rapid peak on <a href="https://www.chess.com/member/Ay7u" target="_blank" rel="noopener">chess.com</a>, NUS iChess Club</dd>
-          <dt class="mono">Football</dt><dd>Diehard Chelsea fan</dd>
-          <dt class="mono">F1</dt><dd>McLaren (hence the orange)</dd>
-          <dt class="mono">Also play</dt><dd>Cricket, badminton, tennis, table tennis</dd>
-          <dt class="mono">Writing</dt><dd>Anything and everything, on <a href="https://medium.com/@ayushman.chaudhuri" target="_blank" rel="noopener">Medium</a></dd>
-          <dt class="mono">Talking</dt><dd>A ton of MUNs and debates</dd>
-        </dl>
+  <section class="room" id="skills" tabindex="-1" aria-label="Skills">
+    <div class="cell"><div class="in">
+      <p class="big">And for the recruiters skimming for keywords (hi 👋):</p>
+      <div class="wall">
+        <h3><span>Python</span> <span>TypeScript</span></h3>
+        <h3><span>PyTorch</span> <span>vLLM</span> <span>ROCm</span></h3>
+      </div>
+    </div></div>
+    <div class="cell"><div class="in">
+      <div class="wall">
+        <h3><span>React</span> <span>Next.js</span> <span>Three.js</span></h3>
+        <h3><span>FastAPI</span> <span>Node.js</span></h3>
+        <h3><span>Postgres</span> <span>SQL</span> <span>C++</span></h3>
+        <h3><span>WebAssembly</span></h3>
+        <h3><span>OpenCV</span> <span>Docker</span> <span>Git</span></h3>
       </div>
     </div></div>
   </section>
 
-  <section class="sec" id="say-hi">
-    <p class="say say--static">Want to talk? Here's where to find me:</p>
-    <div class="list">
-      <nav class="links" aria-label="Contact">
-        <a href="mailto:ayushman.chaudhuri@gmail.com">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 4.25 8 8.5l5.5-4.25" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-          ayushman.chaudhuri@gmail.com
-        </a>
-        <a href="https://www.linkedin.com/in/ayushman-chaudhuri" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="https://github.com/acunli" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://medium.com/@ayushman.chaudhuri" target="_blank" rel="noopener">Medium ↗</a>
-      </nav>
-    </div>
+  <section class="room" id="high-school" tabindex="-1" aria-label="High school">
+    <div class="cell"><div class="in">
+      <p class="big">Before Singapore, I was in Gurgaon, India.</p>
+    </div></div>
+    <div class="cell"><div class="in">
+      <div class="lines">
+        <div class="line">
+          <h2>Head boy</h2>
+          <div class="body"><p>Delhi Public School. 5,000+ students, a council of 120 and 4 school-wide events.</p></div>
+        </div>
+        <div class="line">
+          <h2>100/100</h2>
+          <div class="body"><p>CBSE maths, national topper. Everything else brought me down to 97%.</p></div>
+        </div>
+        <div class="line">
+          <h2>260 bicycles</h2>
+          <div class="body"><p>We refurbished them and gave them to underprivileged students. I ran the finances and the tech at Chakr, Wheels of Hope, and we raised SGD 3,300+.</p></div>
+        </div>
+        <div class="line">
+          <h2>Code team</h2>
+          <div class="body"><p>I headed the competitive programming team. 5 national contests, and huddles for 50+ students.</p></div>
+        </div>
+      </div>
+    </div></div>
   </section>
 
-  </div>
+  <section class="room" id="made" tabindex="-1" aria-label="Made">
+    <div class="cell"><div class="in">
+      <div class="lines">
+        <div class="line">
+          <h2>what’sthisposition</h2>
+          <div class="body work" data-fill>
+            <a class="shot" href="https://www.whatsthisposition.com" target="_blank" rel="noopener" aria-label="Open what’sthisposition"><video data-src="assets/img/work/wtp-review.mp4" poster="assets/img/work/wtp-review.webp" muted loop playsinline preload="none"></video></a>
+            <div>
+              <p>Free chess game review. It labels every move, Brilliant to Blunder, and says why.</p>
+              <p>I built it alone. 14,000+ visitors from 120+ countries turned up in under 3 months.</p>
+              <p class="go"><a href="https://www.whatsthisposition.com" target="_blank" rel="noopener">Visit</a> <a href="https://github.com/acunli/whatsthisposition" target="_blank" rel="noopener">GitHub</a> <a href="https://chromewebstore.google.com/detail/bngblpcelnjnhbmaljgelkddkfhjneka" target="_blank" rel="noopener">Extension</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="line">
+          <h2>beans&amp;beats</h2>
+          <div class="body work" data-fill>
+            <a class="shot" href="https://beansandbeats-christmas.vercel.app" target="_blank" rel="noopener" aria-label="Open the beans&amp;beats order system"><img src="assets/img/work/bb-board.webp" width="1440" height="900" loading="lazy" alt="Ready board with order numbers and names"></a>
+            <div>
+              <p>The order system for a charity café at Singapore's largest indoor Christmas festival. It keeps taking orders when the Wi-Fi drops.</p>
+              <p>Two of us built it, and it won the hackathon.</p>
+              <p class="go"><a href="https://beansandbeats-christmas.vercel.app" target="_blank" rel="noopener">Visit</a> <a href="https://github.com/aarushbhutra/beansandbeats-christmas" target="_blank" rel="noopener">GitHub</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="line">
+          <h2>ClipContext</h2>
+          <div class="body work" data-fill>
+            <a class="shot" href="https://clip-context.vercel.app" target="_blank" rel="noopener" aria-label="Open ClipContext"><img src="assets/img/work/clip-home.webp" width="1440" height="900" loading="lazy" alt="ClipContext home page"></a>
+            <div>
+              <p>Give it a video, and it writes the title, description and hashtags.</p>
+              <p>I led the team. We came 3rd of 1,000+ projects at the AMD ACT II Hackathon.</p>
+              <p class="go"><a href="https://clip-context.vercel.app" target="_blank" rel="noopener">Visit</a> <a href="https://github.com/acunli/ClipContext" target="_blank" rel="noopener">GitHub</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="line">
+          <h2>WattLah!</h2>
+          <div class="body work" data-fill>
+            <a class="shot" href="https://github.com/acunli/LifeHack2026" target="_blank" rel="noopener" aria-label="WattLah! on GitHub"><img src="assets/img/work/watt-home.webp" width="1440" height="900" loading="lazy" alt="WattLah! pixel-art apartment"></a>
+            <div>
+              <p>Walk around a pixel-art flat, scan the appliances and see what's eating the electricity.</p>
+              <p>Team build, LifeHack 2026.</p>
+              <p class="go"><a href="https://github.com/acunli/LifeHack2026" target="_blank" rel="noopener">GitHub</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
 
-  <a class="fun" href="fun/">
-    <span class="lights" aria-hidden="true">
-      <i style="--d:0s;--t:1.1s"></i><i style="--d:.18s;--t:.92s"></i><i style="--d:.36s;--t:.74s"></i><i style="--d:.54s;--t:.56s"></i><i style="--d:.72s;--t:.38s"></i>
-    </span>
-    <span class="fun__text">
-      <b>If you want to have some fun</b>
-      <small>The loud, F1-themed version of this site</small>
-    </span>
-    <span class="fun__go mono" aria-hidden="true">Lights out →</span>
-  </a>
+  <section class="room" id="awards" tabindex="-1" aria-label="Awards">
+    <div class="cell"><div class="in">
+      <p class="big">Turns out solving problems sometimes comes with a ranking:</p>
+    </div></div>
+    <div class="cell"><div class="in">
+      <div class="cols">
+        <div class="line"><h2>8</h2><div class="body"><p>In the world, out of 20,000 developers. AMD ACT II Hackathon, 2026.</p></div></div>
+        <div class="line"><h2>3</h2><div class="body"><p>Out of 1,000+ projects at the same hackathon, with ClipContext.</p></div></div>
+        <div class="line"><h2>1</h2><div class="body"><p>beans&amp;beats Hackathon, 2026. The café order system.</p></div></div>
+        <div class="line"><h2>1</h2><div class="body"><p>In India. ACER Reasoning Olympiad, 2024–25.</p></div></div>
+        <div class="line"><h2>1</h2><div class="body"><p>Appathon, 2025.</p></div></div>
+        <div class="line"><h2>3</h2><div class="body"><p>In India, out of 10,000. Young Money Masters finance competition, 2025.</p></div></div>
+        <div class="line"><h2>7</h2><div class="body"><p>Years in a row with the Director's Gold Medal for academics. Plus the Special Jury's Award in 2025.</p></div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="room" id="not-work" tabindex="-1" aria-label="Not work">
+    <div class="cell"><div class="in">
+      <div class="lines">
+        <div class="line">
+          <h2>Drums</h2>
+          <div class="body">
+            <p>I actually play the drums, in case you want some workplace music :)</p>
+            <button class="play" type="button" data-play aria-pressed="false"><i aria-hidden="true"></i><span>Play</span></button>
+          </div>
+        </div>
+        <div class="line">
+          <h2>Chess</h2>
+          <div class="body"><p>1500 rapid at my peak. NUS iChess Club. I'm <a href="https://www.chess.com/member/Ay7u" target="_blank" rel="noopener">Ay7u</a> on chess.com.</p></div>
+        </div>
+        <div class="line line--blue">
+          <h2>Chelsea</h2>
+          <div class="body"><p>Diehard.</p></div>
+        </div>
+        <div class="line line--papaya">
+          <h2>McLaren</h2>
+          <div class="body"><p>Hence the orange. There's a <a href="fun/">whole F1 version</a> of this site.</p></div>
+        </div>
+        <div class="line">
+          <h2>Rackets</h2>
+          <div class="body"><p>Badminton, tennis, table tennis. Cricket too.</p></div>
+        </div>
+        <div class="line">
+          <h2>Debates</h2>
+          <div class="body"><p>A ton of them, and a ton of MUNs.</p></div>
+        </div>
+        <div class="line">
+          <h2>Writing</h2>
+          <div class="body"><p>Anything and everything, on <a href="https://medium.com/@ayushman.chaudhuri" target="_blank" rel="noopener">Medium</a>.</p></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <button class="shut" id="shut" type="button">Close <svg viewBox="0 0 13 13" aria-hidden="true"><path d="m1.500 1.500 10 10m0-10-10 10"/></svg></button>
+
+  <div class="caret" id="caret" aria-hidden="true"></div>
+  <div class="yours is-empty" id="yours">
+    <input id="yourname" type="text" maxlength="12" aria-label="Your name" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" disabled>
+    <button type="button" id="retype">Your name</button>
+    <button type="button" id="share">Share</button>
+    <button type="button" class="back" id="back">Back to Ayushman</button>
+  </div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="foot mono">
-      <span>© <span id="year">2026</span> Ayushman Chaudhuri</span>
-      <span>Singapore</span>
-    </div>
-  </div>
+<footer class="foot">
+  <a href="mailto:ayushman.chaudhuri@gmail.com">Email</a>
+  <a href="https://www.linkedin.com/in/ayushman-chaudhuri" target="_blank" rel="noopener">LinkedIn</a>
+  <a href="https://github.com/acunli" target="_blank" rel="noopener">GitHub</a>
+  <a href="fun/">Fun mode</a>
 </footer>
 
-<script>
-  (function () {
-    var root = document.documentElement;
-    document.getElementById('theme').addEventListener('click', function () {
-      var current = root.getAttribute('data-theme') || 'light';
-      var next = current === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-    });
-    document.querySelectorAll('.sec .say[aria-expanded]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var sec = btn.parentNode;
-        var open = !sec.classList.contains('is-open');
-        sec.classList.toggle('is-open', open);
-        btn.setAttribute('aria-expanded', String(open));
-      });
-    });
-
-    // Mouse: hovering a sentence drops its list down. A section left through its bottom
-    // (i.e. you're moving down the page) stays open, so nothing above the cursor shrinks
-    // and the next sentence doesn't jump away. Leaving up, sideways or out of the list closes it.
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      var secs = document.querySelector('.secs');
-      var folding = secs.querySelectorAll('.sec');
-      folding.forEach(function (sec) {
-        if (!sec.querySelector('.fold')) return;
-        sec.addEventListener('mouseenter', function () {
-          clearTimeout(sec._t);
-          sec._t = setTimeout(function () { sec.classList.add('is-hover'); }, 110);
-        });
-        sec.addEventListener('mouseleave', function (e) {
-          clearTimeout(sec._t);
-          var r = sec.getBoundingClientRect();
-          if (e.clientY >= r.bottom - 2 && e.clientX > r.left && e.clientX < r.right) return;
-          sec._t = setTimeout(function () { sec.classList.remove('is-hover'); }, 120);
-        });
-      });
-      secs.addEventListener('mouseleave', function () {
-        folding.forEach(function (sec) {
-          clearTimeout(sec._t);
-          sec._t = setTimeout(function () { sec.classList.remove('is-hover'); }, 150);
-        });
-      });
-    }
-
-    // ayushman.rocks/#projects (etc.) opens that section
-    var target = location.hash && document.getElementById(location.hash.slice(1));
-    if (target && target.classList.contains('sec')) {
-      target.classList.add('is-open');
-      var b = target.querySelector('.say[aria-expanded]');
-      if (b) b.setAttribute('aria-expanded', 'true');
-    }
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-  })();
-</script>
+<script src="js/home.js?v=20261228" defer></script>
 </body>
 </html>

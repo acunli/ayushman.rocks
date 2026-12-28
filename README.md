@@ -7,8 +7,14 @@ Personal site — plain HTML/CSS/JS, no build step.
 Open http://localhost:5173
 
 ## Pages
-- `index.html` — simple landing page (inline CSS/JS). Edit its `<details>` sections directly.
-- `fun/index.html` — the F1-themed site, linked from the landing page's "If you want to have some fun" card.
+- `index.html` + `js/home.js`: the homepage. The name fills the screen; every letter is a piece of a drum kit and opens into a section. Text and styles are in `index.html`, behaviour in `js/home.js`.
+- `fun/index.html`: the F1-themed site, linked as "Fun mode".
+
+## Edit the homepage
+- **Content**: the `<section class="room">` blocks, one per letter. Headings are redrawn in the site's own letters (A–Z, 0–9, `' " & ! . / +`).
+- **Drums**: `assets/audio/kit.flac`, from Virtuosity Drums (CC0).
+- **After changing `js/home.js`**, bump `?v=` on its `<script>` tag so returning visitors get the new file.
+- **Visitor names**: `/?name=priya` opens the page with that name (letters A to Z, up to 12).
 
 ## Edit content of the fun site (all in fun/index.html)
 - **Projects** — the `<article class="proj">` cards in the WORK section. What each card's popup shows lives in the matching `<template id="pm-…">` right after that section (gallery images, text, links). Preview images are in `assets/img/work/`.
@@ -29,6 +35,6 @@ Drag the `site` folder onto app.netlify.com/drop, or push it to GitHub and enabl
 
 ## GitHub contributions (Pit Wall section)
 `data/contributions.json` is refreshed daily by `.github/workflows/contributions.yml`,
-which runs `scripts/fetch-contributions.mjs` using the repo secret `CONTRIB_TOKEN`
-(a fine-grained personal access token). To refresh manually: Actions tab →
+which runs `scripts/fetch-contributions.mjs` with the token GitHub Actions makes for
+each run, so there is no token to renew. To refresh manually: Actions tab →
 "Update GitHub contributions" → Run workflow.
