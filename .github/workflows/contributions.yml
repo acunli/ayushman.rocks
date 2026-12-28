@@ -24,7 +24,7 @@ jobs:
 
       - name: Fetch last 30 days of contributions
         env:
-          GITHUB_TOKEN: ${{ secrets.CONTRIB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }} # built in, made fresh for each run, never expires
           GH_LOGIN: acunli
         run: node scripts/fetch-contributions.mjs
 
